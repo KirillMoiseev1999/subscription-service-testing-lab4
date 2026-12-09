@@ -1,0 +1,272 @@
+{
+  "smoke": [
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/subscriptions",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/subscriptions",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/subscriptions",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics/expenses",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/upcoming?days=0",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/payments",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/history",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/subscriptions",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/subscriptions/a2cceb90-63c7-495d-a574-b26ae0888898",
+      "expected": 409,
+      "actual": 409
+    }
+  ],
+  "acceptance": [
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/subscriptions",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/subscriptions",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics/expenses",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/upcoming?days=0",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/subscriptions",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/subscriptions",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/subscriptions/8e09e429-0ab4-48bf-a3f1-d920ad76675e",
+      "expected": 404,
+      "actual": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/payments",
+      "expected": 404,
+      "actual": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/payments",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/history",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/subscriptions/8e09e429-0ab4-48bf-a3f1-d920ad76675e",
+      "expected": 409,
+      "actual": 409
+    }
+  ],
+  "unit": [
+    {
+      "name": "IncludesBothBoundariesAndSortsByDateThenName(365)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EmptyListHasNoUpcomingPayments",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InvalidDayCountIsRejected(366)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IncludesBothBoundariesAndSortsByDateThenName(0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "UnknownBillingPeriodIsIgnored",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TotalsIncludeOnlyActiveSubscriptions",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MonthlyTotalRoundsAfterSummingAnnualCosts",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EmptyListHasNoExpenses",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InvalidDayCountIsRejected(-1)",
+      "outcome": "Passed"
+    }
+  ],
+  "integration": [
+    {
+      "name": "SubscriptionPriceUsesInclusiveLimits(0.01d,Created)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "SubscriptionPriceUsesInclusiveLimits(999999999.99d,Created)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "LoginRejectsUnknownEmail",
+      "outcome": "Passed"
+    },
+    {
+      "name": "OtherUserCannotSeeOrPayForSubscription",
+      "outcome": "Passed"
+    },
+    {
+      "name": "UpcomingPaymentEndpointValidatesDays(-1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RegistrationPersistsHashAndRejectsDuplicate",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InvalidPaymentDoesNotEnterHistory(-1.0d)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "SubscriptionPriceUsesInclusiveLimits(0.0d,BadRequest)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InvalidPaymentDoesNotEnterHistory(0.0d)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "SubscriptionPriceUsesInclusiveLimits(1000000000.0d,BadRequest)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "UpdateDeactivateAndDeleteAnUnpaidSubscription",
+      "outcome": "Passed"
+    },
+    {
+      "name": "PaymentAppearsInHistoryAndPreventsDeletion",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InvalidPaymentDoesNotEnterHistory(1.001d)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "SubscriptionPriceUsesInclusiveLimits(1.001d,BadRequest)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "UpcomingPaymentEndpointValidatesDays(366)",
+      "outcome": "Passed"
+    }
+  ],
+  "mutation": {
+    "tool": "Stryker.NET 5.2.0",
+    "files": [
+      "AnalyticsService.cs",
+      "PaymentScheduleService.cs"
+    ],
+    "killed": 32,
+    "survived": 0,
+    "score": 100
+  }
+}
