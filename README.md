@@ -10,15 +10,15 @@ SubscriptionService — веб-API на C# и ASP.NET Core (.NET 10) с SQLite. 
 | 2. Публикация | Release-сборка проверена на IIS Express. Для приёмки настроен отдельный сайт полного IIS. [Скриншот](docs/screenshots/02-iis-express.png) |
 | 3. Смоук | Postman — 8 из 8 проверок. Дополнительный прогон через PowerShell — 11 из 11. [Аналитика](docs/screenshots/postman-05-analytics.png) · [Запрет удаления](docs/screenshots/postman-08-conflict.png) |
 | 4. Юнит-тесты | NUnit — 9 из 9. В AnalyticsService и PaymentScheduleService покрыто 40 из 40 строк и 22 из 22 ветвей. [Скриншот](docs/screenshots/04-unit-nunit-coverlet.png) |
-| 5. Интеграционные тесты | 15 из 15. Использованы WebApplicationFactory, HttpClient и отдельная SQLite для каждого теста. [Скриншот](docs/screenshots/05-integration-nunit.png) |
+| 5. Интеграционные тесты | 17 из 17. Проверены HTTP-сценарии, срок действия JWT и отказ при его истечении. Каждый тест запускается с отдельной SQLite. [Скриншот](docs/screenshots/05-integration-nunit.png) |
 | 6. Приёмка | 15 из 15 HTTP-кодов совпали на полном IIS. Оплата сохранилась после перезапуска пула приложений. [Скриншот](docs/screenshots/06-acceptance-iis.png) |
 | 7. Мутационное тестирование | Stryker.NET обнаружил 32 из 32 запущенных мутаций в двух сервисах расчёта. [Скриншот](docs/screenshots/07-stryker.png) |
 
-Два прогона вместе покрыли 97 из 97 строк и 29 из 30 ветвей в трёх файлах Services. Метрики всей веб-сборки из интеграционного прогона приведены в отчёте. Двухчасовой срок JWT подтверждён статической инспекцией кода.
+В трёх файлах Services покрыты 97 из 97 строк и 29 из 30 ветвей по результатам юнит- и интеграционных тестов. Для всей веб-сборки интеграционный прогон дал 48,72 % строк и 18,87 % ветвей.
 
 ## Повторный запуск
 
-Требуется .NET SDK 10. Из корня репозитория запустить команды PowerShell:
+Требуется .NET SDK 10. Команды PowerShell из корня репозитория.
 
 ```powershell
 dotnet test SubscriptionService.slnx

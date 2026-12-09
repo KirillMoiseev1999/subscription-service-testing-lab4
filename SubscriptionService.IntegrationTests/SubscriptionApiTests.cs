@@ -1,12 +1,15 @@
+using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using NUnit.Framework;
 using SubscriptionService.Data;
 
@@ -156,6 +159,42 @@ public class SubscriptionApiTests
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
     }
 
+    [Test]
+    public async Task LoginIssuesTokenWithTwoHourLifetime()
+    {
+        var beforeLogin = DateTime.UtcNow;
+        await SignIn("owner@example.com");
+        var afterLogin = DateTime.UtcNow;
+        var token = new JwtSecurityTokenHandler()
+            .ReadJwtToken(client.DefaultRequestHeaders.Authorization!.Parameter!);
+
+        Assert.That(token.ValidTo, Is.InRange(beforeLogin.AddHours(2).AddSeconds(-1),
+            afterLogin.AddHours(2)));
+    }
+
+    [Test]
+    public async Task ProtectedEndpointRejectsExpiredToken()
+    {
+        await SignIn("owner@example.com");
+        Assert.That((await client.GetAsync("/api/subscriptions")).StatusCode, Is.EqualTo(HttpStatusCode.OK));
+        var handler = new JwtSecurityTokenHandler();
+        var current = handler.ReadJwtToken(client.DefaultRequestHeaders.Authorization!.Parameter!);
+        var credentials = new SigningCredentials(
+            new SymmetricSecurityKey(Encoding.UTF8.GetBytes(factory.JwtKey)),
+            SecurityAlgorithms.HmacSha256);
+        var expired = new JwtSecurityToken(
+            issuer: current.Issuer,
+            audience: current.Audiences.Single(),
+            claims: current.Claims.Where(claim => claim.Type != JwtRegisteredClaimNames.Exp),
+            expires: DateTime.UtcNow.AddSeconds(-30),
+            signingCredentials: credentials);
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+            "Bearer", handler.WriteToken(expired));
+
+        Assert.That((await client.GetAsync("/api/subscriptions")).StatusCode,
+            Is.EqualTo(HttpStatusCode.Unauthorized));
+    }
+
     private async Task SignIn(string email)
     {
         var credentials = new { email, password = Password };
@@ -180,10 +219,11 @@ public class SubscriptionApiTests
     private sealed class ApiFactory : WebApplicationFactory<Program>
     {
         private readonly string database = Path.Combine(Path.GetTempPath(), $"lab4-{Guid.NewGuid():N}.sqlite");
+        public string JwtKey { get; } = Convert.ToBase64String(RandomNumberGenerator.GetBytes(48));
 
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
-            builder.UseSetting("Jwt:Key", Convert.ToBase64String(RandomNumberGenerator.GetBytes(48)));
+            builder.UseSetting("Jwt:Key", JwtKey);
             builder.UseSetting("ConnectionStrings:DefaultConnection",
                 new SqliteConnectionStringBuilder { DataSource = database, Pooling = false }.ToString());
         }

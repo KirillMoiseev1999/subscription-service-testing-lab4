@@ -257,6 +257,14 @@
     {
       "name": "UpcomingPaymentEndpointValidatesDays(366)",
       "outcome": "Passed"
+    },
+    {
+      "name": "LoginIssuesTokenWithTwoHourLifetime",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProtectedEndpointRejectsExpiredToken",
+      "outcome": "Passed"
     }
   ],
   "mutation": {
